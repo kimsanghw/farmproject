@@ -1,7 +1,9 @@
 from __future__ import annotations
 from typing import Any, Dict, List, Optional, TypedDict, Literal
 
+
 Decision = Literal["CONFIDENT", "UNCERTAIN", "REJECT"]
+ModelName = Literal["liriope", "wambugu"]
 
 class ModelTopKItem(TypedDict, total=False):
     index: int
@@ -26,21 +28,24 @@ class EvidenceDoc(TypedDict, total=False):
 class AnalyzeState(TypedDict, total=False):
     # input
     request_id: str
+    crop_id: int
+    target_model: ModelName
     image_bytes: bytes
     image_mime: str
     top_k: int
     thresholds: Dict[str, float]
     routing: Dict[str, Any]
-    llm: Dict[str, Any]
 
-    # outputs / intermediate
-    liriope: Optional[ModelPredictResponse]
-    wambugu: Optional[ModelPredictResponse]
+    # outputs (intermediate)
+    liriope: Dict[str, Any]
+    wambugu: Dict[str, Any]
+
+    # final outputs
     decision: Decision
-    final: Dict[str, Any]       # {label, label_ko, prob, source_model}
-    evidence: List[EvidenceDoc]
-    explanation: Dict[str, Any] # optional
+    final: Dict[str, Any]
+    evidence: List[Dict[str, Any]]
     meta: Dict[str, Any]
+    explanation: Dict[str, Any]
 
 class ChatState(TypedDict, total=False):
     conversation_id: str

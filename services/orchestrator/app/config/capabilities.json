@@ -1,0 +1,20 @@
+{
+  "liriope": {
+    "crops": [
+      {"crop_id": 1, "crop_name": "포도"},
+      {"crop_id": 2, "crop_name": "사과"},
+      {"crop_id": 3, "crop_name": "토마토"},
+      {"crop_id": 4, "crop_name": "딸기"}
+    ],
+    "predict_url": "http://model-liriope:8010/predict"
+  },
+  "wambugu": {
+    "crops": [
+      {"crop_id": 101, "crop_name": "쌀"},
+      {"crop_id": 102, "crop_name": "감자"},
+      {"crop_id": 103, "crop_name": "옥수수"},
+      {"crop_id": 104, "crop_name": "밀"}
+    ],
+    "predict_url": "http://model-wambugu:8020/predict"
+  }
+}
