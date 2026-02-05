@@ -1,4 +1,5 @@
 import os
+MODEL_DIR = os.getenv("MODEL_DIR", "/models/wambugu")
 
 # torch import 전에 설정해야 함 (윈도우/중복 라이브러리/스레드 이슈 완화)
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
